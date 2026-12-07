@@ -1,0 +1,10 @@
+.work/
+build/
+dist/
+*.o
+*.a
+*.dylib
+*.xpl
+*.zip
+*.dSYM/
+.DS_Store
