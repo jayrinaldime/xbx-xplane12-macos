@@ -1,6 +1,6 @@
 # xbx-xplane12-macos
 
-Native Apple Silicon (`arm64`) **X-Plane 12** head-tracking plugin (`Track5MacOS.xpl`) supporting **XREAL `xbx a01+`** AR glasses (1 kHz 3DoF IMU, plug-and-play) and optional **TrackIR 5** (120 Hz 6DoF optical tracking).
+Native Apple Silicon (`arm64`) **X-Plane 12** head-tracking plugin (`XBXHeadTrack.xpl`) supporting **XREAL `xbx a01+`** AR glasses (1 kHz 3DoF IMU, plug-and-play) and optional **TrackIR 5** (120 Hz 6DoF optical tracking).
 
 Built as a monolithic C++17 plugin statically linking [`xbx-driver-macos`](https://github.com/jayrinaldime/xbx-driver-macos) and [`trackir5-driver-macos`](https://github.com/jayrinaldime/trackir5-driver-macos) — zero companion daemons required.
 
@@ -11,10 +11,10 @@ Built as a monolithic C++17 plugin statically linking [`xbx-driver-macos`](https
 - XREAL glasses button bindings: Menu/X click = Recenter, Menu/X hold = 3D Cockpit, `+`/`-` hold = Circle/Chase, `+`/`-` click = Zoom / Camera distance
 
 ## Install from Release (`.zip`)
-1. Download `Track5MacOS-xplane12-macos-arm64.zip` from Releases and copy `Track5MacOS/` into `<X-Plane 12>/Resources/plugins/`.
+1. Download `xbx-xplane12-macos-arm64.zip` from Releases and copy `XBXHeadTrack/` into `<X-Plane 12>/Resources/plugins/`.
 2. Clear macOS quarantine:
    ```bash
-   xattr -cr "<X-Plane 12>/Resources/plugins/Track5MacOS"
+   xattr -cr "<X-Plane 12>/Resources/plugins/XBXHeadTrack"
    ```
 3. Launch X-Plane 12. *(TrackIR 5 users: run `deps/trackir5-driver-macos/tools/extract_firmware.py` once against your official `TrackIR_5.5.3.exe`.)*
 
@@ -25,9 +25,9 @@ Requires **Xcode Command Line Tools**, **Homebrew `libusb`** (`brew install libu
 git clone --recursive https://github.com/jayrinaldime/xbx-xplane12-macos.git
 cd xbx-xplane12-macos
 make test                                  # runs P3P & response-curve C++ unit tests
-make XPSDK_DIR=/path/to/XPSDK/SDK          # builds Track5MacOS.xpl
+make XPSDK_DIR=/path/to/XPSDK/SDK          # builds XBXHeadTrack.xpl
 make install XPLANE_DIR="/path/to/X-Plane 12"
-make package XPSDK_DIR=/path/to/XPSDK/SDK  # builds dist/Track5MacOS-xplane12-macos-arm64.zip
+make package XPSDK_DIR=/path/to/XPSDK/SDK  # builds dist/xbx-xplane12-macos-arm64.zip
 ```
 
 ## License

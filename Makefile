@@ -8,7 +8,7 @@ XREAL_LIB  := $(XREAL_DIR)/build/libxreal_xbx.a
 TIR5_LIB   := $(TIR5_DIR)/build/libtrackir5.a
 LIBUSB_A   := /opt/homebrew/lib/libusb-1.0.a
 
-PLUGIN_NAME := Track5MacOS
+PLUGIN_NAME := XBXHeadTrack
 BUILD_DIR   := build
 BUNDLE_DIR  := $(BUILD_DIR)/$(PLUGIN_NAME)
 OUT_XPL     := $(BUNDLE_DIR)/mac_x64/$(PLUGIN_NAME).xpl
@@ -103,10 +103,10 @@ clean:
 
 package: $(OUT_XPL)
 	@mkdir -p dist
-	@rm -f dist/$(PLUGIN_NAME)-xplane12-macos-arm64.zip
+	@rm -f dist/xbx-xplane12-macos-arm64.zip
 	@STAGE=$$(mktemp -d); \
 	cp -R $(BUNDLE_DIR) "$$STAGE/"; \
 	cp README.md LICENSE "$$STAGE/"; \
-	(cd "$$STAGE" && zip -rq "$(CURDIR)/dist/$(PLUGIN_NAME)-xplane12-macos-arm64.zip" $(PLUGIN_NAME) README.md LICENSE); \
+	(cd "$$STAGE" && zip -rq "$(CURDIR)/dist/xbx-xplane12-macos-arm64.zip" $(PLUGIN_NAME) README.md LICENSE); \
 	rm -rf "$$STAGE"
 	@ls -lh dist/

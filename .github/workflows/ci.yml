@@ -30,7 +30,7 @@ jobs:
           curl -fsSL "https://developer.x-plane.com/wp-content/plugins/code-sample-generation/sdk_zip_files/XPSDK411.zip" -o .work/XPSDK411.zip
           unzip -q .work/XPSDK411.zip -d .work/XPSDK
 
-      - name: Build & package Track5MacOS.xpl
+      - name: Build & package XBXHeadTrack.xpl
         run: |
           make XPSDK_DIR=.work/XPSDK/SDK
           make inspect XPSDK_DIR=.work/XPSDK/SDK
@@ -39,12 +39,12 @@ jobs:
       - name: Upload release artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Track5MacOS-xplane12-macos-arm64
-          path: dist/Track5MacOS-xplane12-macos-arm64.zip
+          name: xbx-xplane12-macos-arm64
+          path: dist/xbx-xplane12-macos-arm64.zip
 
       - name: Publish GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Track5MacOS-xplane12-macos-arm64.zip
+          files: dist/xbx-xplane12-macos-arm64.zip
           generate_release_notes: true

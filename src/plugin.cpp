@@ -18,8 +18,8 @@
 
 namespace {
 
-constexpr const char* kPluginName = "Track5MacOS";
-constexpr const char* kPluginSig  = "com.track5macos.headtracker";
+constexpr const char* kPluginName = "XBXHeadTrack";
+constexpr const char* kPluginSig  = "com.xbx.headtrack";
 constexpr const char* kPluginDesc = "Native macOS Head Tracker (XREAL xbx 3DoF & TrackIR 5 6DoF)";
 
 // X-Plane 12 enum values for sim/graphics/view/view_type
@@ -115,7 +115,7 @@ struct PluginState {
 PluginState g_state;
 
 void log_info(const std::string& msg) {
-    std::string line = "[Track5MacOS] " + msg + "\n";
+    std::string line = "[XBXHeadTrack] " + msg + "\n";
     XPLMDebugString(line.c_str());
 }
 
@@ -633,11 +633,11 @@ PLUGIN_API int XPluginStart(char* outName, char* outSig, char* outDesc) {
 
     // Register custom commands for Honeycomb Echo / joystick / keyboard bindings
     g_state.cmd_recenter = XPLMCreateCommand(
-        "trackir5/recenter", "Track5MacOS: Recenter head tracking");
+        "trackir5/recenter", "XBXHeadTrack: Recenter head tracking");
     g_state.cmd_toggle_pause = XPLMCreateCommand(
-        "trackir5/toggle_pause", "Track5MacOS: Pause/Resume head tracking");
+        "trackir5/toggle_pause", "XBXHeadTrack: Pause/Resume head tracking");
     g_state.cmd_cycle_source = XPLMCreateCommand(
-        "trackir5/cycle_source", "Track5MacOS: Cycle tracking source (Auto/XREAL/TrackIR/Hybrid)");
+        "trackir5/cycle_source", "XBXHeadTrack: Cycle tracking source (Auto/XREAL/TrackIR/Hybrid)");
 
     if (g_state.cmd_recenter) {
         XPLMRegisterCommandHandler(g_state.cmd_recenter, cmd_recenter_cb, 1, nullptr);
