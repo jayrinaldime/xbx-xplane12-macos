@@ -4,7 +4,7 @@
 #include <utility>
 #include <vector>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 struct AxisCurve {
     bool enabled = true;
@@ -38,4 +38,4 @@ struct TrackingProfile {
     static TrackingProfile make_xplane12_desk();
 };
 
-}  // namespace track5
+}  // namespace xbx_headtrack

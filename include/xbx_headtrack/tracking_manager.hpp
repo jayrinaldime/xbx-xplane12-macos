@@ -1,7 +1,7 @@
 #pragma once
 
-#include "track5/curves.hpp"
-#include "track5/p3p_tracker.hpp"
+#include "xbx_headtrack/curves.hpp"
+#include "xbx_headtrack/p3p_tracker.hpp"
 
 #include <atomic>
 #include <cstdint>
@@ -10,7 +10,7 @@
 #include <thread>
 #include <vector>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 enum class TrackingSourceMode {
     Auto = 0,
@@ -116,4 +116,4 @@ private:
     std::vector<GlassButtonEvent> pending_buttons_;
 };
 
-}  // namespace track5
+}  // namespace xbx_headtrack

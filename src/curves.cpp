@@ -1,9 +1,9 @@
-#include "track5/curves.hpp"
+#include "xbx_headtrack/curves.hpp"
 
 #include <algorithm>
 #include <cmath>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 double AxisCurve::evaluate(double value) const {
     if (!enabled) return 0.0;
@@ -105,4 +105,4 @@ TrackingProfile TrackingProfile::make_xplane12_desk() {
     return p;
 }
 
-}  // namespace track5
+}  // namespace xbx_headtrack

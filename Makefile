@@ -12,7 +12,7 @@ PLUGIN_NAME := XBXHeadTrack
 BUILD_DIR   := build
 BUNDLE_DIR  := $(BUILD_DIR)/$(PLUGIN_NAME)
 OUT_XPL     := $(BUNDLE_DIR)/mac_x64/$(PLUGIN_NAME).xpl
-TEST_BIN    := $(BUILD_DIR)/test_track5_math
+TEST_BIN    := $(BUILD_DIR)/test_headtrack_math
 
 COMMON_FLAGS := -std=c++17 -arch arm64 -O2 -Wall -Wextra -Wpedantic -fPIC -Iinclude
 CXXFLAGS := $(COMMON_FLAGS) -fvisibility=hidden \
@@ -37,7 +37,7 @@ LDFLAGS  := -arch arm64 -dynamiclib \
 
 SRCS     := src/p3p_tracker.cpp src/curves.cpp src/tracking_manager.cpp src/plugin.cpp
 OBJS     := $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
-HEADERS  := include/track5/math3d.hpp include/track5/p3p_tracker.hpp include/track5/curves.hpp include/track5/tracking_manager.hpp
+HEADERS  := include/xbx_headtrack/math3d.hpp include/xbx_headtrack/p3p_tracker.hpp include/xbx_headtrack/curves.hpp include/xbx_headtrack/tracking_manager.hpp
 
 .PHONY: all drivers test package clean inspect install
 
@@ -63,8 +63,8 @@ $(OUT_XPL): $(OBJS) $(XREAL_LIB) $(TIR5_LIB) | $(BUILD_DIR)
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(XREAL_LIB) $(TIR5_LIB) $(LIBUSB_A)
 	codesign --force --sign - $@
 
-$(TEST_BIN): tests/test_track5_math.cpp $(BUILD_DIR)/p3p_tracker.o $(BUILD_DIR)/curves.o | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) tests/test_track5_math.cpp $(BUILD_DIR)/p3p_tracker.o $(BUILD_DIR)/curves.o -o $@
+$(TEST_BIN): tests/test_headtrack_math.cpp $(BUILD_DIR)/p3p_tracker.o $(BUILD_DIR)/curves.o | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) tests/test_headtrack_math.cpp $(BUILD_DIR)/p3p_tracker.o $(BUILD_DIR)/curves.o -o $@
 
 test: $(TEST_BIN)
 	./$(TEST_BIN)

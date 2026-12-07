@@ -5,8 +5,8 @@
 #include "XPLMProcessing.h"
 #include "XPLMUtilities.h"
 
-#include "track5/math3d.hpp"
-#include "track5/tracking_manager.hpp"
+#include "xbx_headtrack/math3d.hpp"
+#include "xbx_headtrack/tracking_manager.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -68,7 +68,7 @@ struct PluginState {
     XPLMCommandRef cmd_xp_zoom_out = nullptr;
 
     XPLMFlightLoopID flight_loop_id = nullptr;
-    std::unique_ptr<track5::TrackingManager> manager;
+    std::unique_ptr<xbx_headtrack::TrackingManager> manager;
 
     bool paused = false;
     bool track_external_views = true;  // Enable head tracking in Circle (Shift+4) & Chase (Shift+8)
@@ -229,8 +229,8 @@ int external_cam_cb(XPLMCameraPosition_t* outCam, int inIsLosingControl, void* /
 
     // X-Plane OpenGL camera forward unit vector for (heading CW from -Z, pitch up):
     //   fx = +sin(H) * cos(P), fy = +sin(P), fz = -cos(H) * cos(P)
-    const double h_rad = heading_deg * track5::kDegToRad;
-    const double p_rad = pitch_deg * track5::kDegToRad;
+    const double h_rad = heading_deg * xbx_headtrack::kDegToRad;
+    const double p_rad = pitch_deg * xbx_headtrack::kDegToRad;
     const double cp = std::cos(p_rad);
     const double fx = std::sin(h_rad) * cp;
     const double fy = std::sin(p_rad);
@@ -274,7 +274,7 @@ void engage_external_camera(ExternalCamMode mode) {
     g_state.ext_mode = mode;
 
     if (mode == ExternalCamMode::Chase) {
-        g_state.ext_base_heading = static_cast<float>(track5::wrap_deg(static_cast<double>(cam.heading) - ac_psi));
+        g_state.ext_base_heading = static_cast<float>(xbx_headtrack::wrap_deg(static_cast<double>(cam.heading) - ac_psi));
         g_state.ext_base_pitch = static_cast<float>(static_cast<double>(cam.pitch) - ac_theta);
     } else {
         g_state.ext_base_heading = cam.heading;
@@ -423,11 +423,11 @@ int cmd_toggle_pause_cb(XPLMCommandRef /*inCommand*/, XPLMCommandPhase inPhase, 
 int cmd_cycle_source_cb(XPLMCommandRef /*inCommand*/, XPLMCommandPhase inPhase, void* /*inRefcon*/) {
     if (inPhase == xplm_CommandBegin && g_state.manager) {
         const int next = (static_cast<int>(g_state.manager->source_mode()) + 1) % 4;
-        const auto next_mode = static_cast<track5::TrackingSourceMode>(next);
+        const auto next_mode = static_cast<xbx_headtrack::TrackingSourceMode>(next);
         g_state.manager->set_source_mode(next_mode);
         g_state.logged_first_drive = false;
         log_info(std::string("Command: trackir5/cycle_source -> ") +
-                 track5::source_mode_name(next_mode));
+                 xbx_headtrack::source_mode_name(next_mode));
     }
     return 0;
 }
@@ -542,7 +542,7 @@ float flight_loop_cb(float /*inElapsedSinceLastCall*/,
         g_state.manager->recenter();
         g_state.pending_auto_recenter = false;
         log_info(std::string("Auto-recentered cockpit view on active backend: ") +
-                 track5::source_mode_name(pose.active_backend));
+                 xbx_headtrack::source_mode_name(pose.active_backend));
         return -1.0f;
     }
 
@@ -586,7 +586,7 @@ float flight_loop_cb(float /*inElapsedSinceLastCall*/,
         std::snprintf(
             buf, sizeof(buf),
             "Driving 3D cockpit pilots_head_* via %s (%s, profile=%s).",
-            track5::source_mode_name(pose.active_backend),
+            xbx_headtrack::source_mode_name(pose.active_backend),
             pose.has_6dof ? "6DoF" : "3DoF",
             g_state.manager->profile().name.c_str());
         log_info(buf);
@@ -629,15 +629,15 @@ PLUGIN_API int XPluginStart(char* outName, char* outSig, char* outDesc) {
     g_state.dr_ac_theta = XPLMFindDataRef("sim/flightmodel/position/theta");
     g_state.dr_ac_phi = XPLMFindDataRef("sim/flightmodel/position/phi");
 
-    g_state.manager = std::make_unique<track5::TrackingManager>();
+    g_state.manager = std::make_unique<xbx_headtrack::TrackingManager>();
 
     // Register custom commands for Honeycomb Echo / joystick / keyboard bindings
     g_state.cmd_recenter = XPLMCreateCommand(
-        "trackir5/recenter", "XBXHeadTrack: Recenter head tracking");
+        "xbx_headtrack/recenter", "XBXHeadTrack: Recenter head tracking");
     g_state.cmd_toggle_pause = XPLMCreateCommand(
-        "trackir5/toggle_pause", "XBXHeadTrack: Pause/Resume head tracking");
+        "xbx_headtrack/toggle_pause", "XBXHeadTrack: Pause/Resume head tracking");
     g_state.cmd_cycle_source = XPLMCreateCommand(
-        "trackir5/cycle_source", "XBXHeadTrack: Cycle tracking source (Auto/XREAL/TrackIR/Hybrid)");
+        "xbx_headtrack/cycle_source", "XBXHeadTrack: Cycle tracking source (Auto/XREAL/TrackIR/Hybrid)");
 
     if (g_state.cmd_recenter) {
         XPLMRegisterCommandHandler(g_state.cmd_recenter, cmd_recenter_cb, 1, nullptr);

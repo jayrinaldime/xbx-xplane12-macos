@@ -1,12 +1,12 @@
 #pragma once
 
-#include "track5/math3d.hpp"
+#include "xbx_headtrack/math3d.hpp"
 
 #include <array>
 #include <optional>
 #include <vector>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 struct Blob2D {
     double u = 0.0;
@@ -236,4 +236,4 @@ private:
     double reacquire_sec_ = 0.0;
 };
 
-}  // namespace track5
+}  // namespace xbx_headtrack

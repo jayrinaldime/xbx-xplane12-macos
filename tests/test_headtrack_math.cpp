@@ -1,13 +1,13 @@
-#include "track5/curves.hpp"
-#include "track5/math3d.hpp"
-#include "track5/p3p_tracker.hpp"
+#include "xbx_headtrack/curves.hpp"
+#include "xbx_headtrack/math3d.hpp"
+#include "xbx_headtrack/p3p_tracker.hpp"
 
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
 
-using namespace track5;
+using namespace xbx_headtrack;
 
 namespace {
 
@@ -96,7 +96,7 @@ int main() {
     test_p3p_and_pipeline();
     test_curves();
     if (g_failures == 0) {
-        std::printf("ALL C++ TRACK5 MATH & CURVE TESTS PASSED\n");
+        std::printf("ALL C++ XBX HEADTRACK MATH & CURVE TESTS PASSED\n");
         return 0;
     }
     std::fprintf(stderr, "%d TEST(S) FAILED\n", g_failures);

@@ -1,11 +1,11 @@
-#include "track5/p3p_tracker.hpp"
+#include "xbx_headtrack/p3p_tracker.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <complex>
 #include <limits>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 namespace {
 
@@ -813,4 +813,4 @@ std::optional<HeadPose6DoFOutput> HeadTrackingPipeline::update(
     return out;
 }
 
-}  // namespace track5
+}  // namespace xbx_headtrack

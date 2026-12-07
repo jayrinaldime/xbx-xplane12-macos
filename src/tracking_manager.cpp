@@ -1,6 +1,6 @@
-#include "track5/tracking_manager.hpp"
+#include "xbx_headtrack/tracking_manager.hpp"
 
-#include "track5/math3d.hpp"
+#include "xbx_headtrack/math3d.hpp"
 #include "trackir5/device.hpp"
 #include "xreal_xbx/ahrs.hpp"
 #include "xreal_xbx/device.hpp"
@@ -9,7 +9,7 @@
 #include <cmath>
 #include <cstdio>
 
-namespace track5 {
+namespace xbx_headtrack {
 
 struct TrackingManager::Impl {
     // XREAL xbx state
@@ -471,4 +471,4 @@ PoseSnapshot TrackingManager::get_pose() const {
     return snap;
 }
 
-}  // namespace track5
+}  // namespace xbx_headtrack
